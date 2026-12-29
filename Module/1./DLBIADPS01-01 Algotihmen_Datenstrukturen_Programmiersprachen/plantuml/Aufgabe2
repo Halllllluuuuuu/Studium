@@ -1,1 +1,108 @@
 
+@startuml
+
+' ==========================================
+' DESIGN UND FORMATIERUNG
+' ==========================================
+
+top to bottom direction
+hide empty methods
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam nodesep 25
+skinparam ranksep 30
+
+skinparam classAttributeIconSize 0
+skinparam classBorderColor #633A91
+skinparam classFontColor #2C1645
+skinparam classAttributeFontColor #2C1645
+skinparam classFontStyle bold
+skinparam ArrowColor #633A91
+skinparam ArrowThickness 1.5
+
+' ==========================================
+' EBENE 1 - OBERKLASSE
+' ==========================================
+
+class Fahrzeug #C8AAEF {
+    # marke : String
+    # modell : String
+    # ladekapazitaetKg : double
+}
+
+' ==========================================
+' EBENE 2 - FAHRZEUGKATEGORIEN
+' ==========================================
+
+class Landfahrzeug #E0CEF7 {
+    # anzahlRaeder : int
+}
+
+class Luftfahrzeug #E0CEF7 {
+    # maxFlughoeheM : double
+    # reichweiteKm : double
+}
+
+' ==========================================
+' EBENE 3 - FAHRZEUGTYPEN
+' ==========================================
+
+class PKW #F3EBFC {
+    # anzahlTueren : int
+    # anzahlSitzplaetze : int
+}
+
+class LKW #F3EBFC {
+    - anzahlAchsen : int
+}
+
+class Motorrad #F3EBFC {
+    - seitenwagenVorhanden : boolean
+}
+
+class Passagierflugzeug #F3EBFC {
+    - passagierkapazitaet : int
+}
+
+class Transportflugzeug #F3EBFC {
+    - frachtraumvolumenM3 : double
+}
+
+' ==========================================
+' EBENE 4 - ZUSAETZLICHE SPEZIALISIERUNG
+' ==========================================
+
+class ElektroPKW #F4C8E7 {
+    - batteriekapazitaetKWh : double
+}
+
+class VerbrennerPKW #F4C8E7 {
+    - tankvolumenLiter : double
+}
+
+' ==========================================
+' VERERBUNGSBEZIEHUNGEN
+' ==========================================
+
+' Ebene 1 und 2
+Fahrzeug <|-- Landfahrzeug
+Fahrzeug <|-- Luftfahrzeug
+
+' Ebene 2 und 3
+Landfahrzeug <|-- PKW
+Landfahrzeug <|-- LKW
+Landfahrzeug <|-- Motorrad
+
+Luftfahrzeug <|-- Passagierflugzeug
+Luftfahrzeug <|-- Transportflugzeug
+
+' Ebene 3 und 4
+PKW <|-- ElektroPKW
+PKW <|-- VerbrennerPKW
+
+@enduml
+
